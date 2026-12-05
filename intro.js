@@ -1,5 +1,5 @@
 // Intro: the wordmark fills a white screen in black, then falls into its
-// spot in the header, turning white as the white backdrop dissolves.
+// spot in the header as the white backdrop dissolves into the page.
 const intro = document.getElementById("intro");
 const endIntro = () => {
   intro.remove();
@@ -17,18 +17,18 @@ function playIntro() {
   const dy = innerHeight / 2 - (r.top + r.height / 2);
   const big = `translate(${dx}px, ${dy}px) scale(${scale})`;
   // 2.4s total: blank white 0.35s, text fades in 0.25s, hold 0.6s, then a 1.2s fall
-  // into the header while the text turns white and the white backdrop dissolves.
+  // into the header while the white backdrop dissolves.
   const timing = { duration: 2400, fill: "forwards" };
   const settle = "cubic-bezier(0.7, 0, 0.2, 1)";
   const fallStart = 0.5;
 
   const text = mark.animate(
     [
-      { offset: 0, transform: big, color: "#000", opacity: 0 },
-      { offset: 0.146, transform: big, color: "#000", opacity: 0, easing: "ease-out" },
-      { offset: 0.25, transform: big, color: "#000", opacity: 1 },
-      { offset: fallStart, transform: big, color: "#000", opacity: 1, easing: settle },
-      { offset: 1, transform: "none", color: "#fff", opacity: 1 },
+      { offset: 0, transform: big, opacity: 0 },
+      { offset: 0.146, transform: big, opacity: 0, easing: "ease-out" },
+      { offset: 0.25, transform: big, opacity: 1 },
+      { offset: fallStart, transform: big, opacity: 1, easing: settle },
+      { offset: 1, transform: "none", opacity: 1 },
     ],
     timing
   );
