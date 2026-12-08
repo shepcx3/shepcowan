@@ -204,3 +204,39 @@ body {
   .caption { flex-wrap: wrap; gap: 0.4em 1.2em; }
   .caption .desc { flex-basis: 100%; order: 3; }
 }
+
+/* ---------- Services ---------- */
+
+.services {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+  margin-bottom: clamp(80px, 16vh, 180px);
+}
+.services li {
+  border-top: 1px solid var(--ink);
+  padding-top: 14px;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.5;
+}
+.services b {
+  display: block;
+  margin-bottom: 0.5em;
+  font-weight: 900;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(18px, 1.6vw, 24px);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.label {
+  font-size: var(--small);
+  font-weight: 300;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+/* Film is tucked away: a faint link in the footer */
+.bottom .quiet { opacity: 0.45; transition: opacity 0.3s ease; }
+.bottom .quiet:hover { opacity: 1; }
